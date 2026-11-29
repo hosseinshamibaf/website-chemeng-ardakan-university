@@ -1,0 +1,6 @@
+
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/chemenga/public_html/
+    - find . -mindepth 1 -maxdepth 1 ! -name '.*' -exec /bin/cp -R {} "$DEPLOYPATH" \;
