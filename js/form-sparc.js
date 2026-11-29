@@ -1,101 +1,191 @@
+
+"use strict";
+
 document.addEventListener("DOMContentLoaded", () => {
 
     const form = document.getElementById("registerForm");
     const successMessage = document.getElementById("successMessage");
     const newRegister = document.getElementById("newRegister");
 
+    if (!form || !successMessage || !newRegister) return;
+
+    const submitButton = form.querySelector(".submit-btn");
+
+    if (!submitButton) {
+        console.error("Submit button not found.");
+        return;
+    }
+
+    const buttonText = submitButton.querySelector("span");
+
+    if (!buttonText) {
+        console.error("Submit button text element not found.");
+        return;
+    }
+
+    const fields = {
+        firstName: document.getElementById("firstName"),
+        lastName: document.getElementById("lastName"),
+        phone: document.getElementById("phone"),
+        email: document.getElementById("email"),
+        major: document.getElementById("major")
+    };
+
+    if (Object.values(fields).some(field => !field)) {
+        console.error("One or more form fields are missing.");
+        return;
+    }
+
+    let isSubmitting = false;
+
+    // Convert Persian and Arabic digits to English
+    function normalizeDigits(value) {
+        return value
+            .replace(/[۰-۹]/g, d =>
+                String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+            )
+            .replace(/[٠-٩]/g, d =>
+                String("٠١٢٣٤٥٦٧٨٩".indexOf(d))
+            );
+    }
+
     function showError(input, message) {
         const group = input.closest(".form-group");
-        const error = group.querySelector(".error-message");
+        const error = group?.querySelector(".error-message");
 
-        error.textContent = message;
+        if (error) error.textContent = message;
+
         input.style.borderColor = "#ff596d";
+        input.setAttribute("aria-invalid", "true");
     }
 
     function clearError(input) {
         const group = input.closest(".form-group");
-        const error = group.querySelector(".error-message");
+        const error = group?.querySelector(".error-message");
 
-        error.textContent = "";
+        if (error) error.textContent = "";
+
         input.style.borderColor = "";
+        input.removeAttribute("aria-invalid");
     }
 
     function validateForm() {
 
         let valid = true;
 
-        const firstName = document.getElementById("firstName");
-        const lastName = document.getElementById("lastName");
-        const phone = document.getElementById("phone");
-        const email = document.getElementById("email");
-        const major = document.getElementById("major");
+        Object.values(fields).forEach(clearError);
 
-        if (firstName.value.trim().length < 2) {
-            showError(firstName, "لطفاً نام خود را وارد کنید.");
+        const firstName = fields.firstName.value.trim();
+        const lastName = fields.lastName.value.trim();
+
+        const phone = normalizeDigits(
+            fields.phone.value.trim()
+        ).replace(/[\s-]/g, "");
+
+        const email = fields.email.value.trim();
+        const major = fields.major.value.trim();
+
+        fields.phone.value = phone;
+
+        if (firstName.length < 2) {
+            showError(
+                fields.firstName,
+                "لطفاً نام معتبر وارد کنید."
+            );
             valid = false;
-        } else {
-            clearError(firstName);
         }
 
-        if (lastName.value.trim().length < 2) {
-            showError(lastName, "لطفاً نام خانوادگی خود را وارد کنید.");
+        if (lastName.length < 2) {
+            showError(
+                fields.lastName,
+                "لطفاً نام خانوادگی معتبر وارد کنید."
+            );
             valid = false;
-        } else {
-            clearError(lastName);
         }
 
-        const cleanPhone = phone.value.replace(/[\s-]/g, "");
         const phoneRegex = /^(09\d{9}|\+989\d{9})$/;
 
-        if (!phoneRegex.test(cleanPhone)) {
-            showError(phone, "شماره تماس معتبر وارد کنید.");
+        if (!phoneRegex.test(phone)) {
+            showError(
+                fields.phone,
+                "شماره تماس معتبر وارد کنید."
+            );
             valid = false;
-        } else {
-            clearError(phone);
         }
 
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        if (!emailRegex.test(email.value.trim())) {
-            showError(email, "لطفاً یک ایمیل معتبر وارد کنید.");
+        if (!email || !fields.email.checkValidity()) {
+            showError(
+                fields.email,
+                "لطفاً یک ایمیل معتبر وارد کنید."
+            );
             valid = false;
-        } else {
-            clearError(email);
         }
 
-        if (!major.value) {
-            showError(major, "لطفاً رشته تحصیلی خود را انتخاب کنید.");
+        if (major.length < 2) {
+            showError(
+                fields.major,
+                "لطفاً رشته تحصیلی خود را وارد کنید."
+            );
             valid = false;
-        } else {
-            clearError(major);
         }
 
         return valid;
     }
 
+    // Check hCaptcha response
+    function validateCaptcha() {
+
+        const captchaResponse = form.querySelector(
+            'textarea[name="h-captcha-response"]'
+        );
+
+        if (!captchaResponse || !captchaResponse.value.trim()) {
+            alert("لطفاً ابتدا تأیید امنیتی را انجام دهید.");
+            return false;
+        }
+
+        return true;
+    }
+
+    function resetCaptcha() {
+
+        if (window.hcaptcha &&
+            typeof window.hcaptcha.reset === "function") {
+
+            window.hcaptcha.reset();
+        }
+    }
+
+    function setLoading(loading) {
+
+        submitButton.disabled = loading;
+
+        submitButton.setAttribute(
+            "aria-busy",
+            String(loading)
+        );
+
+        buttonText.textContent = loading
+            ? "در حال ارسال..."
+            : "ثبت‌نام";
+    }
 
     form.addEventListener("submit", async (event) => {
 
         event.preventDefault();
 
-        if (!validateForm()) {
-            return;
-        }
+        if (isSubmitting) return;
 
-        const submitButton = form.querySelector(".submit-btn");
+        if (!validateForm()) return;
 
-        submitButton.disabled = true;
+        if (!validateCaptcha()) return;
 
-        const buttonText = submitButton.querySelector("span");
-
-        buttonText.textContent = "در حال ارسال...";
-
+        isSubmitting = true;
+        setLoading(true);
 
         try {
 
             const formData = new FormData(form);
-
-            const object = Object.fromEntries(formData.entries());
 
             const response = await fetch(
                 "https://api.web3forms.com/submit",
@@ -107,92 +197,79 @@ document.addEventListener("DOMContentLoaded", () => {
                         "Accept": "application/json"
                     },
 
-                    body: JSON.stringify(object)
+                    body: JSON.stringify(
+                        Object.fromEntries(formData.entries())
+                    )
                 }
             );
 
+            const result = await response.json().catch(() => null);
 
-            const result = await response.json();
+            if (!response.ok || !result?.success) {
 
-            console.log("Web3Forms:", result);
-
-
-            if (response.ok && result.success) {
-
-                form.style.display = "none";
-
-                successMessage.classList.add("active");
-
-            } else {
-
-                alert(
-                    result.message ||
-                    "ارسال فرم انجام نشد."
+                throw new Error(
+                    result?.message ||
+                    "ارسال فرم ناموفق بود."
                 );
-
-                submitButton.disabled = false;
-
-                buttonText.textContent = "ثبت‌نام";
             }
+
+            form.style.display = "none";
+
+            successMessage.classList.add("active");
+
+            successMessage.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
 
         } catch (error) {
 
-            console.error("Form Error:", error);
-
-            alert(
-                "خطایی در اتصال به Web3Forms رخ داد."
+            console.error(
+                "Form submission failed:",
+                error
             );
 
-            submitButton.disabled = false;
+            alert(
+                error.message ||
+                "خطایی در ارسال اطلاعات رخ داد. دوباره تلاش کنید."
+            );
 
-            buttonText.textContent = "ثبت‌نام";
+            isSubmitting = false;
+
+            setLoading(false);
+
+            resetCaptcha();
+
         }
 
     });
 
-
     newRegister.addEventListener("click", () => {
-
-        successMessage.classList.remove("active");
 
         form.reset();
 
+        Object.values(fields).forEach(clearError);
+
+        resetCaptcha();
+
+        successMessage.classList.remove("active");
+
         form.style.display = "block";
 
-        document
-            .querySelectorAll(".error-message")
-            .forEach(error => {
-                error.textContent = "";
-            });
+        isSubmitting = false;
 
-        document
-            .querySelectorAll("input, select")
-            .forEach(input => {
-                input.style.borderColor = "";
-            });
+        setLoading(false);
 
-        const submitButton =
-            form.querySelector(".submit-btn");
+        fields.firstName.focus();
 
-        submitButton.disabled = false;
-
-        submitButton.querySelector("span").textContent =
-            "ثبت‌نام";
     });
 
+    Object.values(fields).forEach(input => {
 
-    document
-        .querySelectorAll("input, select")
-        .forEach(input => {
-
-            input.addEventListener("input", () => {
-                clearError(input);
-            });
-
-            input.addEventListener("change", () => {
-                clearError(input);
-            });
-
+        input.addEventListener("input", () => {
+            clearError(input);
         });
+
+    });
 
 });
