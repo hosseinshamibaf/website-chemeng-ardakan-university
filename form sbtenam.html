@@ -54,7 +54,7 @@
     <input
         type="hidden"
         name="redirect"
-        value="http://127.0.0.1:5500/success.html"
+        value="http://chemeng-ard.ir/success.html"
     >
 
     <!-- بقیه فیلدهای فرم -->
@@ -163,15 +163,18 @@
                         کد ملی
                     </label>
 
-                    <input
-                        id="national-id"
-                        type="text"
-                        name="national_id"
-                        required
-                        maxlength="10"
-                        inputmode="numeric"
-                        placeholder="4431835021"
-                    >
+                <input
+                    id="national-id"
+                    type="text"
+                    name="national_id"
+                    required
+                    maxlength="10"
+                    minlength="10"
+                    pattern="[0-9]{10}"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    placeholder="کد ملی ۱۰ رقمی"
+                >
 
                 </div>
 
@@ -255,7 +258,13 @@
 
                 </div>
 
-
+                <input
+                type="checkbox"
+                name="botcheck"
+                tabindex="-1"
+                autocomplete="off"
+                style="display:none !important;"
+                >
                 <!-- ایمیل -->
 
                 <div class="field">
@@ -285,14 +294,18 @@
                         شماره تلفن
                     </label>
 
-                    <input
-                        id="phone"
-                        type="tel"
-                        name="phone"
-                        required
-                        inputmode="tel"
-                        placeholder="09136822021"
-                    >
+                <input
+                    id="phone"
+                    type="tel"
+                    name="phone"
+                    required
+                    maxlength="11"
+                    minlength="11"
+                    pattern="09[0-9]{9}"
+                    inputmode="numeric"
+                    autocomplete="tel"
+                    placeholder="09123456789"
+                >
 
                 </div>
 
@@ -336,7 +349,12 @@
 
                 </div>
 
-
+                <div
+                    class="h-captcha"
+                    data-captcha="true"
+                    data-theme="dark"
+                    data-lang="fa">
+                </div>
                 <button
                     class="submit-btn"
                     type="submit"
@@ -358,7 +376,29 @@
 
 
 <script src="js/next .js"></script>
+<script src="https://web3forms.com/client/script.js" async defer></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
 
+        const form = document.getElementById('registration-form');
+
+        if (!form) return;
+
+        form.addEventListener('submit', function (event) {
+
+            const captcha = form.querySelector(
+                'textarea[name="h-captcha-response"]'
+            );
+
+            if (!captcha || !captcha.value.trim()) {
+                event.preventDefault();
+                alert('لطفاً ابتدا کپچا را تکمیل کنید.');
+            }
+
+        });
+
+    });
+</script>
 </body>
 </html>
 
