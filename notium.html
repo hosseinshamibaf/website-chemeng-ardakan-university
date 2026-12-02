@@ -27,6 +27,18 @@
     <link rel="stylesheet" href="css/styles.css">
 
     <link rel="icon" type="image/webp" href="photo/لوگو انجمن.webp">
+    <link rel="manifest" href="/manifest.json">
+
+    <meta name="theme-color" content="#087fae">
+
+    <meta name="apple-mobile-web-app-capable"
+          content="yes">
+
+    <meta name="apple-mobile-web-app-title"
+          content="ChemEng ARD">
+
+    <link rel="apple-touch-icon"
+          href="/photo/pwa/icon-192.png">
 </head>
 
 <body>
@@ -454,5 +466,18 @@
   </div>
 </footer>
   <script src="js/next .js"></script>
+  <script>
+  if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/service-worker.js")
+              .then(registration => {
+                  console.log("PWA فعال شد:", registration.scope);
+              })
+              .catch(error => {
+                  console.error("خطا در فعال‌سازی PWA:", error);
+              });
+      });
+  }
+  </script>
 </body>
 </html>
