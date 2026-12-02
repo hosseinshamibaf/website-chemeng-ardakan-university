@@ -134,21 +134,4 @@ self.addEventListener("fetch", event => {
 });
 
 
-    // درخواست‌های غیر GET و خارج از دامنه را مدیریت نکن
-    if (
-        request.method !== "GET" ||
-        url.origin !== self.location.origin
-    ) {
-        return;
-    }
-
-    // فایل‌های صوتی و ویدئویی مستقیماً از سرور دریافت شوند
-    if (
-        request.headers.has("Range") ||
-        request.destination === "audio" ||
-        request.destination === "video" ||
-        /\.(mp3|m4a|aac|ogg|wav|mp4|webm)$/i.test(url.pathname)
-    ) {
-        return;
-    }
 
