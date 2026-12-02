@@ -2092,3 +2092,40 @@ iframe {
         flex-shrink: 0 !important;
     }
 }
+ 
+/* PWA INSTALL BOX - DARK MODE */
+#pwa-install-box {
+    background: #111c31 !important;
+    color: #eaf0ff !important;
+    border: 1px solid rgba(255,255,255,.10);
+    box-shadow: 0 15px 40px rgba(0,0,0,.30);
+    transition: background .3s ease, color .3s ease;
+}
+
+#pwa-install-box h3,
+#pwa-install-box p {
+    color: #eaf0ff;
+}
+
+/* PWA INSTALL BOX - LIGHT MODE */
+body.light-mode #pwa-install-box {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid rgba(15,23,42,.10);
+    box-shadow: 0 12px 35px rgba(15,23,42,.12);
+}
+
+body.light-mode #pwa-install-box h3 {
+    color: #0f172a !important;
+}
+
+body.light-mode #pwa-install-box p {
+    color: #475569 !important;
+}
+
+/* Smooth transition */
+#pwa-install-box,
+#pwa-install-box h3,
+#pwa-install-box p {
+    transition: all .3s ease;
+}
