@@ -1,8 +1,8 @@
 
-const CACHE_NAME = "chemeng-ard-v2";
+const CACHE_NAME = "chemeng-ard-v3";
 
 self.addEventListener("install", event => {
-    self.skipWaiting();
+    event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener("activate", event => {
@@ -25,7 +25,6 @@ self.addEventListener("activate", event => {
 });
 
 self.addEventListener("fetch", event => {
-
     const request = event.request;
     const url = new URL(request.url);
 
@@ -37,7 +36,12 @@ self.addEventListener("fetch", event => {
         return;
     }
 
-    // فایل‌های صوتی و ویدئویی مستقیماً از سرور دریافت شوند
+    // فایل‌های PDF هرگز ذخیره نمی‌شوند
+    if (/\.pdf$/i.test(url.pathname)) {
+        return;
+    }
+
+    // فایل‌های صوتی و ویدئویی از کش خارج هستند
     if (
         request.headers.has("Range") ||
         request.destination === "audio" ||
@@ -47,91 +51,104 @@ self.addEventListener("fetch", event => {
         return;
     }
 
-    const cachePromise = caches.open(CACHE_NAME);
-
-    // مدیریت تصاویر: نمایش سریع از کش و به‌روزرسانی در پس‌زمینه
-    if (request.destination === "image") {
-
-        const cachedPromise = cachePromise.then(cache =>
-            cache.match(request)
-        );
-
-        const networkPromise = fetch(request);
-
-        const responsePromise = cachedPromise.then(cached =>
-            cached || networkPromise
-        );
-
-        const updatePromise = networkPromise.then(response => {
-            if (
-                response.ok &&
-                response.type === "basic" &&
-                response.status === 200
-            ) {
-                return cachePromise.then(cache =>
-                    cache.put(request, response.clone())
-                );
-            }
-        });
-
-        event.waitUntil(updatePromise.catch(() => {}));
-
+    // صفحات HTML: ابتدا اینترنت، سپس کش
+    if (request.mode === "navigate") {
         event.respondWith(
-            responsePromise.catch(async () => {
-                const cache = await cachePromise;
-                return await cache.match(request) ||
-                    new Response("", { status: 503 });
-            })
+            (async () => {
+                const cache = await caches.open(CACHE_NAME);
+
+                try {
+                    const response = await fetch(request);
+
+                    if (response.ok && response.status === 200) {
+                        await cache.put(request, response.clone())
+                            .catch(() => {});
+                    }
+
+                    return response;
+
+                } catch (error) {
+                    const cached = await cache.match(request);
+
+                    if (cached) {
+                        return cached;
+                    }
+
+                    return new Response(
+                        `<!DOCTYPE html>
+                        <html lang="fa" dir="rtl">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport"
+                                  content="width=device-width, initial-scale=1">
+                            <title>عدم اتصال به اینترنت</title>
+                        </head>
+                        <body style="font-family: sans-serif; text-align:center;
+                                     padding:40px; direction:rtl;">
+                            <h2>اتصال به اینترنت برقرار نیست</h2>
+                            <p>این صفحه قبلاً ذخیره نشده است.</p>
+                            <p>لطفاً پس از اتصال به اینترنت دوباره تلاش کنید.</p>
+                        </body>
+                        </html>`,
+                        {
+                            status: 503,
+                            headers: {
+                                "Content-Type": "text/html; charset=utf-8"
+                            }
+                        }
+                    );
+                }
+            })()
         );
 
         return;
     }
 
-    // سایر درخواست‌ها: ابتدا اینترنت، سپس کش
-    const networkPromise = fetch(request);
+    // منابع ثابت سایت: CSS، JS، تصاویر و فونت‌ها
+    const isStaticAsset =
+        ["image", "style", "script", "font"].includes(request.destination) ||
+        /\.(css|js|mjs|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|otf|eot)$/i
+            .test(url.pathname);
 
-    const updatePromise = networkPromise.then(response => {
-        if (
-            response.ok &&
-            response.type === "basic" &&
-            response.status === 200
-        ) {
-            return cachePromise.then(cache =>
-                cache.put(request, response.clone())
-            );
-        }
-    });
+    if (isStaticAsset) {
+        const cachePromise = caches.open(CACHE_NAME);
 
-    event.waitUntil(updatePromise.catch(() => {}));
+        const networkPromise = fetch(request).then(async response => {
+            if (
+                response.ok &&
+                response.type === "basic" &&
+                response.status === 200
+            ) {
+                const cache = await cachePromise;
 
-    event.respondWith(
-        networkPromise.catch(async () => {
-
-            const cache = await cachePromise;
-            const cached = await cache.match(request);
-
-            if (cached) {
-                return cached;
+                await cache.put(request, response.clone())
+                    .catch(() => {});
             }
 
-            if (request.mode === "navigate") {
-                return new Response(
-                    "در حال حاضر اتصال اینترنت برقرار نیست.",
-                    {
-                        status: 503,
-                        headers: {
-                            "Content-Type":
-                                "text/plain; charset=utf-8"
-                        }
-                    }
-                );
-            }
+            return response;
+        });
 
-            return new Response("", { status: 503 });
-        })
-    );
+        event.respondWith(
+            (async () => {
+                const cache = await cachePromise;
+                const cached = await cache.match(request);
 
+                if (cached) {
+                    // نمایش سریع نسخه ذخیره‌شده و به‌روزرسانی در پس‌زمینه
+                    event.waitUntil(networkPromise.catch(() => {}));
+                    return cached;
+                }
+
+                try {
+                    return await networkPromise;
+                } catch (error) {
+                    return new Response("", { status: 503 });
+                }
+            })()
+        );
+
+        return;
+    }
+
+    // سایر درخواست‌ها مستقیماً از اینترنت دریافت می‌شوند
 });
-
-
-
