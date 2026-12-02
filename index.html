@@ -388,5 +388,192 @@
   }
   </script>
 
+<!-- پنجره پیشنهاد نصب وب‌اپ -->
+<style>
+#pwa-install-box {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: min(340px, calc(100% - 32px));
+    background: #fff;
+    color: #222;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 5px 30px rgba(0,0,0,.2);
+    z-index: 99999;
+    direction: rtl;
+    font-family: inherit;
+    display: none;
+    border: 1px solid #e5e5e5;
+}
+
+#pwa-install-box .pwa-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 0 8px;
+    color: #087fae;
+}
+
+#pwa-install-box p {
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0 0 14px;
+}
+
+#pwa-install-box .pwa-actions {
+    display: flex;
+    gap: 8px;
+}
+
+#pwa-install-box button {
+    border: 0;
+    border-radius: 9px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+#pwa-install-btn {
+    background: #087fae;
+    color: white;
+    flex: 1;
+    font-weight: bold;
+}
+
+#pwa-later-btn {
+    background: #eee;
+    color: #444;
+}
+
+#pwa-help {
+    display: none;
+    margin-top: 12px;
+    padding: 10px;
+    background: #f2f7fa;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 2;
+}
+
+@media (max-width: 480px) {
+    #pwa-install-box {
+        right: 16px;
+        bottom: 16px;
+    }
+}
+</style>
+
+<div id="pwa-install-box">
+    <div class="pwa-title">نصب وب‌اپ انجمن مهندسی شیمی</div>
+
+    <p>
+        با نصب وب‌اپ انجمن، سریع‌تر به اخبار، رویدادها،
+        نشریات و پادکست‌ها دسترسی داشته باشید.
+    </p>
+
+    <div class="pwa-actions">
+        <button id="pwa-install-btn">نصب وب‌اپ</button>
+        <button id="pwa-later-btn">فعلاً نه</button>
+    </div>
+
+    <div id="pwa-help"></div>
+</div>
+
+<script>
+(() => {
+    const box = document.getElementById("pwa-install-box");
+    const installBtn = document.getElementById("pwa-install-btn");
+    const laterBtn = document.getElementById("pwa-later-btn");
+    const help = document.getElementById("pwa-help");
+
+    let deferredPrompt = null;
+
+    const isStandalone =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        navigator.standalone === true;
+
+    const isIOS =
+        /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" &&
+         navigator.maxTouchPoints > 1);
+
+    if (isStandalone) return;
+
+    const storageKey = "pwa-install-dismissed-until";
+
+    function wasDismissed() {
+        try {
+            return Number(localStorage.getItem(storageKey) || 0) > Date.now();
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function dismissBox() {
+        try {
+            localStorage.setItem(
+                storageKey,
+                String(Date.now() + 7 * 24 * 60 * 60 * 1000)
+            );
+        } catch (e) {}
+
+        box.style.display = "none";
+    }
+
+    window.addEventListener("beforeinstallprompt", event => {
+        event.preventDefault();
+        deferredPrompt = event;
+    });
+
+    window.addEventListener("appinstalled", () => {
+        box.style.display = "none";
+        deferredPrompt = null;
+    });
+
+    installBtn.addEventListener("click", async () => {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+
+            const result = await deferredPrompt.userChoice;
+            deferredPrompt = null;
+
+            if (result.outcome === "accepted") {
+                box.style.display = "none";
+            }
+
+            return;
+        }
+
+        help.style.display = "block";
+
+        if (isIOS) {
+            help.textContent =
+                "برای نصب در آیفون، سایت را در Safari باز کنید. " +
+                "دکمه Share را بزنید و گزینه Add to Home Screen " +
+                "(افزودن به صفحه اصلی) را انتخاب کنید.";
+        } else {
+            help.textContent =
+                "از منوی مرورگر گزینه Install app یا " +
+                "Add to Home Screen (افزودن به صفحه اصلی) را انتخاب کنید. " +
+                "اگر این گزینه را نمی‌بینید، ممکن است مرورگر فعلاً شرایط نصب را نداشته باشد.";
+        }
+    });
+
+    laterBtn.addEventListener("click", dismissBox);
+
+    if (!wasDismissed()) {
+        window.addEventListener("load", () => {
+            setTimeout(() => {
+                if (!isStandalone && !wasDismissed()) {
+                    box.style.display = "block";
+                }
+            }, 3000);
+        });
+    }
+})();
+</script>
+
+
 </body>
 </html>
