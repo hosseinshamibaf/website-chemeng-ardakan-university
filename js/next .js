@@ -450,42 +450,36 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
-/* =====================================
-   ACHIEVEMENTS ACCORDION
-===================================== */
+document.addEventListener("DOMContentLoaded", function () {
 
-document.addEventListener('DOMContentLoaded', function () {
-
-    const achievementItems =
-        document.querySelectorAll('.achievement-item');
+    const achievementItems = document.querySelectorAll(".achievement-item");
 
     achievementItems.forEach(item => {
 
-        const toggle =
-            item.querySelector('.achievement-toggle');
+        const button = item.querySelector(".achievement-toggle");
+        const content = item.querySelector(".achievement-content");
 
-        toggle.addEventListener('click', function () {
+        if (!button || !content) return;
 
-            const isOpen = item.classList.contains('active');
+        button.addEventListener("click", function () {
 
-            // Close all other achievements
+            const isOpen = item.classList.contains("active");
+
+            // بستن تمام افتخارات دیگر
             achievementItems.forEach(otherItem => {
+                otherItem.classList.remove("active");
 
-                otherItem.classList.remove('active');
+                const otherButton = otherItem.querySelector(".achievement-toggle");
 
-                otherItem.querySelector(
-                    '.achievement-toggle'
-                ).setAttribute('aria-expanded', 'false');
-
+                if (otherButton) {
+                    otherButton.setAttribute("aria-expanded", "false");
+                }
             });
 
-            // Toggle selected achievement
+            // باز کردن آیتم انتخاب‌شده
             if (!isOpen) {
-
-                item.classList.add('active');
-
-                toggle.setAttribute('aria-expanded', 'true');
-
+                item.classList.add("active");
+                button.setAttribute("aria-expanded", "true");
             }
 
         });
