@@ -450,40 +450,50 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
-document.addEventListener("DOMContentLoaded", function () {
+/* =====================================
+   ACHIEVEMENTS ACCORDION
+===================================== */
 
-    const achievementItems = document.querySelectorAll(".achievement-item");
+document.addEventListener("click", function (event) {
 
-    achievementItems.forEach(item => {
+    const button = event.target.closest(".achievement-toggle");
 
-        const button = item.querySelector(".achievement-toggle");
-        const content = item.querySelector(".achievement-content");
+    if (!button) return;
 
-        if (!button || !content) return;
+    const item = button.closest(".achievement-item");
 
-        button.addEventListener("click", function () {
+    if (!item) return;
 
-            const isOpen = item.classList.contains("active");
+    const section = item.closest(".achievements-section");
 
-            // بستن تمام افتخارات دیگر
-            achievementItems.forEach(otherItem => {
-                otherItem.classList.remove("active");
+    if (!section) return;
 
-                const otherButton = otherItem.querySelector(".achievement-toggle");
+    const content = item.querySelector(".achievement-content");
 
-                if (otherButton) {
-                    otherButton.setAttribute("aria-expanded", "false");
-                }
-            });
+    if (!content) return;
 
-            // باز کردن آیتم انتخاب‌شده
-            if (!isOpen) {
-                item.classList.add("active");
-                button.setAttribute("aria-expanded", "true");
-            }
+    const isOpen = item.classList.contains("active");
 
-        });
+    // Close all achievement items
+    section.querySelectorAll(".achievement-item").forEach(function (otherItem) {
+
+        otherItem.classList.remove("active");
+
+        const otherButton = otherItem.querySelector(".achievement-toggle");
+
+        if (otherButton) {
+            otherButton.setAttribute("aria-expanded", "false");
+        }
 
     });
+
+    // Open selected item
+    if (!isOpen) {
+
+        item.classList.add("active");
+
+        button.setAttribute("aria-expanded", "true");
+
+    }
 
 });
