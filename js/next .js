@@ -448,3 +448,48 @@ document.addEventListener("DOMContentLoaded", function () {
     console.log("Website JavaScript initialized.");
 
 });
+
+
+/* =====================================
+   ACHIEVEMENTS ACCORDION
+===================================== */
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const achievementItems =
+        document.querySelectorAll('.achievement-item');
+
+    achievementItems.forEach(item => {
+
+        const toggle =
+            item.querySelector('.achievement-toggle');
+
+        toggle.addEventListener('click', function () {
+
+            const isOpen = item.classList.contains('active');
+
+            // Close all other achievements
+            achievementItems.forEach(otherItem => {
+
+                otherItem.classList.remove('active');
+
+                otherItem.querySelector(
+                    '.achievement-toggle'
+                ).setAttribute('aria-expanded', 'false');
+
+            });
+
+            // Toggle selected achievement
+            if (!isOpen) {
+
+                item.classList.add('active');
+
+                toggle.setAttribute('aria-expanded', 'true');
+
+            }
+
+        });
+
+    });
+
+});

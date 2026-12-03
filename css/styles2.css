@@ -276,3 +276,348 @@ body{
 .about-content .about-main-title .highlight {
     color: var(--primary);
 }
+/* =========================================
+   ACHIEVEMENTS SECTION
+   Chemical Engineering Website
+========================================= */
+
+.achievements-section {
+    width: 100%;
+    padding: 65px 20px 85px;
+    background: var(--bg);
+    direction: rtl;
+}
+
+.achievements-container {
+    width: 100%;
+    max-width: 1334px;
+    margin: 0 auto;
+    padding: 30px;
+
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+    box-sizing: border-box;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.achievements-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.achievements-heading span {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+.achievements-heading h2 {
+    font-family: 'Bahman', 'Vazirmatn', sans-serif;
+    font-size: 35px;
+    color: var(--text);
+    white-space: nowrap;
+    margin: 0;
+}
+
+/* =========================================
+   ACHIEVEMENTS LIST
+========================================= */
+
+.achievements-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.achievement-item {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+
+    transition:
+        border-color .3s ease,
+        box-shadow .3s ease;
+}
+
+.achievement-item:hover,
+.achievement-item.active {
+    border-color: var(--primary);
+    box-shadow: 0 8px 25px rgba(79, 140, 255, .08);
+}
+
+/* =========================================
+   ACCORDION BUTTON
+========================================= */
+
+.achievement-toggle {
+    width: 100%;
+    min-height: 65px;
+    padding: 18px 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    background: transparent;
+    border: none;
+
+    color: var(--text);
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+
+    text-align: right;
+    cursor: pointer;
+}
+
+.achievement-toggle:hover {
+    color: var(--primary2);
+}
+
+/* =========================================
+   ARROW
+========================================= */
+
+.achievement-arrow {
+    width: 11px;
+    height: 11px;
+
+    border-left: 2px solid var(--primary);
+    border-bottom: 2px solid var(--primary);
+
+    transform: rotate(-45deg);
+    transition: transform .3s ease;
+
+    flex-shrink: 0;
+}
+
+.achievement-item.active .achievement-arrow {
+    transform: rotate(135deg);
+}
+
+/* =========================================
+   ACHIEVEMENT CONTENT
+========================================= */
+
+.achievement-content {
+    display: grid;
+
+    /* Image on right - Text on left */
+    direction: ltr;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+
+    gap: 35px;
+    align-items: center;
+
+    padding: 0 25px;
+
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    transition:
+        max-height .55s ease,
+        opacity .35s ease,
+        padding .35s ease;
+}
+
+/* Open State */
+
+.achievement-item.active .achievement-content {
+    max-height: 5000px;
+    opacity: 1;
+    padding: 25px;
+}
+
+/* =========================================
+   ACHIEVEMENT TEXT
+========================================= */
+
+.achievement-text {
+    direction: rtl;
+    text-align: right;
+    min-width: 0;
+}
+
+.achievement-text h3 {
+    font-family: 'Bahman', 'Vazirmatn', sans-serif;
+    font-size: 42px;
+    line-height: 1.7;
+
+    color: var(--primary2);
+
+    margin: 0 0 15px;
+}
+
+.achievement-text p {
+    font-family: 'Vazirmatn', sans-serif;
+
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2.2;
+
+    margin: 0 0 12px;
+}
+
+/* =========================================
+   ACHIEVEMENT IMAGE
+========================================= */
+
+.achievement-image {
+    width: 100%;
+    height: auto;
+
+    overflow: hidden;
+    border-radius: 18px;
+
+    border: 1px solid var(--border);
+    background: transparent;
+}
+
+.achievement-image img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+
+    border-radius: 18px;
+
+    transition: transform .4s ease;
+}
+
+.achievement-image:hover img {
+    transform: scale(1.03);
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 992px) {
+
+    .achievement-content {
+        grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+        gap: 22px;
+    }
+
+    .achievement-text h3 {
+        font-size: 34px;
+    }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .achievements-section {
+        padding: 40px 15px 55px;
+    }
+
+    .achievements-container {
+        padding: 18px;
+        border-radius: 22px;
+    }
+
+    .achievements-heading {
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .achievements-heading h2 {
+        font-size: 25px;
+    }
+
+    .achievement-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .achievement-item.active .achievement-content {
+        padding: 15px 18px 22px;
+    }
+
+    /* Image above text */
+
+    .achievement-image {
+        width: 100%;
+        height: auto;
+        order: -1;
+        border-radius: 15px;
+    }
+
+    .achievement-image img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .achievement-text {
+        width: 100%;
+    }
+
+    .achievement-text h3 {
+        font-size: 30px;
+        line-height: 1.8;
+    }
+
+    .achievement-text p {
+        font-size: 13px;
+        line-height: 2.2;
+    }
+
+    .achievement-toggle {
+        padding: 16px 18px;
+        font-size: 15px;
+    }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+
+    .achievements-section {
+        padding: 30px 10px 45px;
+    }
+
+    .achievements-container {
+        padding: 13px;
+    }
+
+    .achievements-heading h2 {
+        font-size: 22px;
+    }
+
+    .achievement-item.active .achievement-content {
+        padding: 12px;
+    }
+
+    .achievement-text h3 {
+        font-size: 26px;
+    }
+
+    .achievement-text p {
+        font-size: 12px;
+    }
+
+}
