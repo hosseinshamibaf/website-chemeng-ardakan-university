@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "chemeng-ard-v3";
+const CACHE_NAME = "chemeng-ard-v4";
 
 self.addEventListener("install", event => {
     event.waitUntil(self.skipWaiting());
@@ -103,7 +103,45 @@ self.addEventListener("fetch", event => {
 
         return;
     }
+    // JavaScript files: Network First
+    if (/\.(js|mjs)$/i.test(url.pathname)) {
 
+        event.respondWith(
+            (async () => {
+
+                const cache = await caches.open(CACHE_NAME);
+
+                try {
+
+                    const response = await fetch(request, {
+                        cache: "no-store"
+                    });
+
+                    if (response.ok && response.status === 200) {
+                        await cache.put(request, response.clone())
+                            .catch(() => {});
+                    }
+
+                    return response;
+
+                } catch (error) {
+
+                    const cached = await cache.match(request);
+
+                    if (cached) return cached;
+
+                    return new Response(
+                        "فایل موردنظر در دسترس نیست.",
+                        { status: 503 }
+                    );
+
+                }
+
+            })()
+        );
+
+        return;
+    }
     // منابع ثابت سایت: CSS، JS، تصاویر و فونت‌ها
     const isStaticAsset =
         ["image", "style", "script", "font"].includes(request.destination) ||
