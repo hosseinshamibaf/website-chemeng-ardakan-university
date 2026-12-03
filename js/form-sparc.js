@@ -11,17 +11,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const submitButton = form.querySelector(".submit-btn");
 
-    if (!submitButton) {
-        console.error("Submit button not found.");
-        return;
-    }
+    if (!submitButton) return;
 
     const buttonText = submitButton.querySelector("span");
 
-    if (!buttonText) {
-        console.error("Submit button text element not found.");
-        return;
-    }
+    if (!buttonText) return;
 
     const fields = {
         firstName: document.getElementById("firstName"),
@@ -31,10 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
         major: document.getElementById("major")
     };
 
-    if (Object.values(fields).some(field => !field)) {
-        console.error("One or more form fields are missing.");
-        return;
-    }
+    if (Object.values(fields).some(field => !field)) return;
 
     let isSubmitting = false;
 
@@ -88,72 +79,33 @@ document.addEventListener("DOMContentLoaded", () => {
         fields.phone.value = phone;
 
         if (firstName.length < 2) {
-            showError(
-                fields.firstName,
-                "لطفاً نام معتبر وارد کنید."
-            );
+            showError(fields.firstName, "لطفاً نام معتبر وارد کنید.");
             valid = false;
         }
 
         if (lastName.length < 2) {
-            showError(
-                fields.lastName,
-                "لطفاً نام خانوادگی معتبر وارد کنید."
-            );
+            showError(fields.lastName, "لطفاً نام خانوادگی معتبر وارد کنید.");
             valid = false;
         }
 
         const phoneRegex = /^(09\d{9}|\+989\d{9})$/;
 
         if (!phoneRegex.test(phone)) {
-            showError(
-                fields.phone,
-                "شماره تماس معتبر وارد کنید."
-            );
+            showError(fields.phone, "شماره تماس معتبر وارد کنید.");
             valid = false;
         }
 
         if (!email || !fields.email.checkValidity()) {
-            showError(
-                fields.email,
-                "لطفاً یک ایمیل معتبر وارد کنید."
-            );
+            showError(fields.email, "لطفاً یک ایمیل معتبر وارد کنید.");
             valid = false;
         }
 
         if (major.length < 2) {
-            showError(
-                fields.major,
-                "لطفاً رشته تحصیلی خود را وارد کنید."
-            );
+            showError(fields.major, "لطفاً رشته تحصیلی خود را وارد کنید.");
             valid = false;
         }
 
         return valid;
-    }
-
-    // Check hCaptcha response
-    function validateCaptcha() {
-
-        const captchaResponse = form.querySelector(
-            'textarea[name="h-captcha-response"]'
-        );
-
-        if (!captchaResponse || !captchaResponse.value.trim()) {
-            alert("لطفاً ابتدا تأیید امنیتی را انجام دهید.");
-            return false;
-        }
-
-        return true;
-    }
-
-    function resetCaptcha() {
-
-        if (window.hcaptcha &&
-            typeof window.hcaptcha.reset === "function") {
-
-            window.hcaptcha.reset();
-        }
     }
 
     function setLoading(loading) {
@@ -177,8 +129,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (isSubmitting) return;
 
         if (!validateForm()) return;
-
-        if (!validateCaptcha()) return;
 
         isSubmitting = true;
         setLoading(true);
@@ -208,8 +158,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!response.ok || !result?.success) {
 
                 throw new Error(
-                    result?.message ||
-                    "ارسال فرم ناموفق بود."
+                    result?.message || "ارسال فرم ناموفق بود."
                 );
             }
 
@@ -224,10 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         } catch (error) {
 
-            console.error(
-                "Form submission failed:",
-                error
-            );
+            console.error("Form submission failed:", error);
 
             alert(
                 error.message ||
@@ -235,10 +181,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             isSubmitting = false;
-
             setLoading(false);
-
-            resetCaptcha();
 
         }
 
@@ -249,8 +192,6 @@ document.addEventListener("DOMContentLoaded", () => {
         form.reset();
 
         Object.values(fields).forEach(clearError);
-
-        resetCaptcha();
 
         successMessage.classList.remove("active");
 
