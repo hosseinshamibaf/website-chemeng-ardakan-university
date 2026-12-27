@@ -1,21 +1,65 @@
-name: Deploy Website to Hostiran
+name: Deploy KIMIA AI to Hostiran
 
 on:
   push:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Keep enabled for testing; disable only for actual KIMIA deployment"
+        required: true
+        type: boolean
+        default: true
 
 jobs:
   deploy:
-    name: Upload website
+    name: Deploy KIMIA AI only
     runs-on: ubuntu-latest
 
     steps:
       - name: Get repository files
         uses: actions/checkout@v4
 
-      - name: Deploy website via FTPS
+      - name: Build selective KIMIA package
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          while IFS= read -r file; do
+            test -f "$file" || {
+              echo "Missing required file: $file"
+              exit 1
+            }
+
+            mkdir -p "deploy-package/$(dirname "$file")"
+            cp "$file" "deploy-package/$file"
+          done <<'FILES'
+          kimia-ai.html
+          css/kimia-ai.css
+          js/kimia-ai.js
+          api/.htaccess
+          api/config/bootstrap.php
+          api/conversations.php
+          api/helpers/GuestIdentity.php
+          api/helpers/JsonRequest.php
+          api/helpers/JsonResponse.php
+          api/helpers/RateLimiter.php
+          api/helpers/RequestSecurity.php
+          api/history.php
+          api/index.php
+          api/models/Conversation.php
+          api/models/Message.php
+          api/services/AIProviderInterface.php
+          api/services/ConversationService.php
+          api/services/providers/CloudflareWorkersAIProvider.php
+          api/services/providers/MockProvider.php
+          FILES
+
+          echo "KIMIA package file count:"
+          find deploy-package -type f | wc -l
+
+      - name: Deploy KIMIA package via FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -24,24 +68,15 @@ jobs:
           protocol: ftps
           port: 21
           server-dir: ./
-          local-dir: ./
-          dry-run: true
+          local-dir: ./deploy-package/
+          state-name: .kimia-ftp-deploy-sync-state.json
+          dangerous-clean-slate: false
+          dry-run: ${{ github.event_name == 'push' || inputs.dry_run }}
           exclude: |
             **/.git*
             **/.git*/**
             **/.github/**
             **/node_modules/**
-            **/api/config/config.local.php
-            **/api/config/secrets.php
-            **/.env
-            **/.env.*
-            **/api/config/config.example.php
-            **/api/config/config.local.example.php
-            **/api/migrations/**
-            **/api/README-KIMIA-API.md
-            **/KIMIA-LOCAL-TEST.md
             **/*.bak
             **/*.old
             **/*.orig
-            **/download/api/**
-            **/download/.github/**

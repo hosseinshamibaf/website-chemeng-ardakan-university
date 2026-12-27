@@ -1,0 +1,14 @@
+
+# Protect internal KIMIA API files and directories.
+
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(sql|md)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|helpers|models|services|migrations)(/|$) - [F,L]
+</IfModule>
+
