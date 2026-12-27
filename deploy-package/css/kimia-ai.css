@@ -1,0 +1,1363 @@
+﻿
+/* =========================================================
+   KIMIA AI — PREMIUM INTERFACE
+   Modern dark UI / responsive / independent sidebar scroll
+   ========================================================= */
+
+:root {
+  --kimia-bg: #070b18;
+  --kimia-bg-soft: #0b1223;
+  --kimia-panel: #101a30;
+  --kimia-panel-soft: #131f38;
+  --kimia-card: #111d34;
+
+  --kimia-primary: #648cff;
+  --kimia-primary-strong: #4775ff;
+  --kimia-cyan: #62e5f5;
+  --kimia-purple: #9a7bff;
+  --kimia-green: #35d49a;
+
+  --kimia-text: #edf2ff;
+  --kimia-muted: #8795b4;
+  --kimia-border: rgba(157, 179, 230, .12);
+
+  --kimia-radius: 20px;
+  --kimia-shadow:
+    0 24px 70px rgba(0, 0, 0, .28),
+    0 2px 10px rgba(0, 0, 0, .12);
+
+  --kimia-transition: .25s ease;
+}
+
+/* ---------- Base ---------- */
+
+body.kimia-page {
+  margin: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+
+  background:
+    radial-gradient(ellipse at 75% 0%, rgba(70, 105, 255, .13), transparent 38%),
+    radial-gradient(ellipse at 0% 100%, rgba(68, 210, 230, .07), transparent 35%),
+    var(--kimia-bg);
+
+  color: var(--kimia-text);
+  font-family: Vazirmatn, Tahoma, sans-serif;
+  -webkit-font-smoothing: antialiased;
+
+  --bg: var(--kimia-bg);
+  --bg2: var(--kimia-bg-soft);
+  --card: var(--kimia-card);
+  --text: var(--kimia-text);
+  --muted: var(--kimia-muted);
+  --border: var(--kimia-border);
+  --shadow: var(--kimia-shadow);
+}
+
+.kimia-page *,
+.kimia-page *::before,
+.kimia-page *::after {
+  box-sizing: border-box;
+}
+
+.kimia-page button,
+.kimia-page textarea {
+  font-family: inherit;
+}
+
+.kimia-page button:focus-visible,
+.kimia-page a:focus-visible,
+.kimia-page textarea:focus-visible {
+  outline: 2px solid var(--kimia-cyan);
+  outline-offset: 3px;
+}
+
+.kimia-page ::selection {
+  color: #fff;
+  background: rgba(100, 140, 255, .45);
+}
+
+/* ---------- Main layout ---------- */
+
+.kimia-shell {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ---------- Sidebar ---------- */
+
+.kimia-sidebar {
+  position: relative;
+  z-index: 5;
+
+  width: 300px;
+  flex: 0 0 300px;
+  height: 100%;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 23px 17px 17px;
+
+  background:
+    linear-gradient(180deg, rgba(17, 29, 53, .98), rgba(9, 16, 31, .99));
+
+  border-left: 1px solid var(--kimia-border);
+
+  box-shadow: 12px 0 45px rgba(0, 0, 0, .12);
+
+  overflow: hidden;
+}
+
+.sidebar-head,
+.kimia-brand,
+.topbar-title,
+.topbar-actions,
+.history-heading {
+  display: flex;
+  align-items: center;
+}
+
+.sidebar-head {
+  flex: 0 0 auto;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.kimia-brand {
+  gap: 12px;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.kimia-brand > span:last-child {
+  display: grid;
+  gap: 3px;
+}
+
+.kimia-brand strong {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: .8px;
+}
+
+.kimia-brand small,
+.topbar-title small {
+  color: var(--kimia-muted);
+  font-size: 10px;
+  letter-spacing: .2px;
+}
+
+.kimia-mark,
+.welcome-avatar {
+  display: grid;
+  place-items: center;
+
+  color: #071326;
+  font-weight: 900;
+
+  background:
+    linear-gradient(140deg, #6d8fff 0%, #59dff4 100%);
+
+  box-shadow:
+    0 8px 25px rgba(88, 140, 255, .24),
+    inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+
+.kimia-mark {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 15px;
+  font-size: 24px;
+}
+
+/* New chat */
+
+.new-chat-btn {
+  width: 100%;
+  min-height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  padding: 11px 15px;
+
+  border: 1px solid rgba(100, 140, 255, .28);
+  border-radius: 15px;
+
+  background:
+    linear-gradient(110deg, rgba(83, 124, 255, .18), rgba(80, 207, 239, .07));
+
+  color: var(--kimia-text);
+  font-size: 12px;
+  font-weight: 700;
+
+  text-align: right;
+  cursor: pointer;
+
+  transition:
+    transform var(--kimia-transition),
+    background var(--kimia-transition),
+    border-color var(--kimia-transition),
+    box-shadow var(--kimia-transition);
+}
+
+.new-chat-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(98, 229, 245, .5);
+
+  background:
+    linear-gradient(110deg, rgba(83, 124, 255, .28), rgba(80, 207, 239, .14));
+
+  box-shadow: 0 9px 25px rgba(70, 115, 255, .13);
+}
+
+.new-chat-btn span {
+  margin-left: 9px;
+  color: var(--kimia-cyan);
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* ---------- Conversation list ---------- */
+
+.history-heading {
+  flex: 0 0 auto;
+  justify-content: space-between;
+
+  margin: 27px 4px 12px;
+
+  color: var(--kimia-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.text-btn {
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--kimia-cyan);
+
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+
+  transition: background var(--kimia-transition);
+}
+
+.text-btn:hover {
+  background: rgba(98, 229, 245, .09);
+}
+
+/* مهم: اسکرول مستقل فهرست گفتگوها */
+
+.conversation-list {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+
+  flex: 1 1 0;
+  min-height: 0;
+  height: 0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  padding: 2px 3px 12px 5px;
+
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(115, 148, 220, .22) transparent;
+}
+
+.conversation-list::-webkit-scrollbar {
+  width: 3px;
+}
+
+.conversation-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.conversation-list::-webkit-scrollbar-thumb {
+  background: rgba(115, 148, 220, .22);
+  border-radius: 20px;
+}
+
+.conversation-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(115, 148, 220, .6);
+}
+
+.list-placeholder {
+  padding: 14px 8px;
+  color: var(--kimia-muted);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+/* Conversation item */
+
+.conversation-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  min-width: 0;
+  padding: 5px;
+
+  border: 1px solid transparent;
+  border-radius: 13px;
+
+  background: transparent;
+
+  transition:
+    background var(--kimia-transition),
+    border-color var(--kimia-transition);
+}
+
+.conversation-item:hover {
+  background: rgba(255, 255, 255, .035);
+}
+
+.conversation-item.active {
+  background:
+    linear-gradient(110deg, rgba(82, 125, 255, .17), rgba(82, 125, 255, .055));
+
+  border-color: rgba(100, 140, 255, .2);
+
+  box-shadow: inset 3px 0 0 var(--kimia-primary);
+}
+
+.conversation-open {
+  min-width: 0;
+  flex: 1;
+
+  padding: 8px 7px;
+
+  border: 0;
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--kimia-text);
+
+  text-align: right;
+  cursor: pointer;
+  font: inherit;
+}
+
+.conversation-open span {
+  display: block;
+
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.conversation-open small {
+  display: block;
+  margin-top: 5px;
+
+  color: var(--kimia-muted);
+  font-size: 9px;
+}
+
+.item-action {
+  flex: 0 0 auto;
+
+  width: 27px;
+  height: 27px;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--kimia-muted);
+
+  font-size: 15px;
+  cursor: pointer;
+
+  transition:
+    background var(--kimia-transition),
+    color var(--kimia-transition);
+}
+
+.item-action:hover {
+  background: rgba(255, 255, 255, .09);
+  color: var(--kimia-cyan);
+}
+
+/* Sidebar footer */
+
+.sidebar-foot {
+  flex: 0 0 auto;
+
+  display: grid;
+  gap: 8px;
+
+  margin-top: 10px;
+  padding: 15px 5px 3px;
+
+  border-top: 1px solid var(--kimia-border);
+
+  color: var(--kimia-muted);
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+.sidebar-foot a {
+  color: var(--kimia-cyan);
+  text-decoration: none;
+}
+
+.sidebar-foot a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Main chat ---------- */
+
+.chat-main {
+  position: relative;
+
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+
+  flex: 1 1 auto;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(78, 111, 255, .08), transparent 48%),
+    transparent;
+}
+
+/* ---------- Topbar ---------- */
+
+.chat-topbar {
+  position: relative;
+  z-index: 2;
+
+  height: 76px;
+  flex: 0 0 76px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 clamp(20px, 4vw, 55px);
+
+  border-bottom: 1px solid var(--kimia-border);
+
+  background: rgba(8, 14, 28, .76);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.topbar-title {
+  gap: 13px;
+}
+
+.topbar-title > div {
+  display: grid;
+  gap: 4px;
+}
+
+.topbar-title strong {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.topbar-title small {
+  font-size: 10px;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+
+  border-radius: 50%;
+  background: var(--kimia-green);
+
+  box-shadow:
+    0 0 0 5px rgba(53, 212, 154, .09),
+    0 0 14px rgba(53, 212, 154, .45);
+}
+
+.topbar-actions {
+  gap: 11px;
+}
+
+.home-link {
+  color: var(--kimia-muted);
+  font-size: 11px;
+  text-decoration: none;
+  transition: color var(--kimia-transition);
+}
+
+.home-link:hover {
+  color: var(--kimia-cyan);
+}
+
+.icon-btn {
+  width: 39px;
+  height: 39px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--kimia-border);
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, .035);
+  color: var(--kimia-text);
+
+  font: inherit;
+  cursor: pointer;
+
+  transition:
+    background var(--kimia-transition),
+    border-color var(--kimia-transition),
+    transform var(--kimia-transition);
+}
+
+.icon-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(100, 140, 255, .13);
+  border-color: rgba(100, 140, 255, .4);
+}
+
+.mobile-menu,
+.mobile-close {
+  display: none;
+}
+
+/* ---------- Chat content ---------- */
+
+.chat-content {
+  position: relative;
+
+  flex: 1 1 auto;
+  min-height: 0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  padding: 38px 22px 30px;
+
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(115, 148, 220, .22) transparent;
+}
+
+.chat-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.chat-content::-webkit-scrollbar-thumb {
+  background: rgba(115, 148, 220, .22);
+  border-radius: 20px;
+}
+
+/* ---------- Welcome screen ---------- */
+
+.welcome-panel {
+  position: relative;
+
+  max-width: 790px;
+  margin: 5vh auto 48px;
+
+  text-align: center;
+  animation: kimia-enter .65s ease both;
+}
+
+.welcome-avatar {
+  position: relative;
+
+  width: 86px;
+  height: 86px;
+
+  display: grid;
+  place-items: center;
+
+  margin: 0 auto 23px;
+
+  border-radius: 28px;
+
+  font-size: 46px;
+
+  box-shadow:
+    0 18px 50px rgba(79, 140, 255, .25),
+    0 0 0 9px rgba(79, 140, 255, .055);
+
+  animation: kimia-float 5s ease-in-out infinite;
+}
+
+.welcome-avatar i {
+  position: absolute;
+
+  right: 3px;
+  bottom: 3px;
+
+  width: 14px;
+  height: 14px;
+
+  border: 3px solid var(--kimia-bg);
+  border-radius: 50%;
+
+  background: var(--kimia-green);
+}
+
+.eyebrow {
+  display: inline-block;
+
+  margin-bottom: 5px;
+
+  color: var(--kimia-cyan);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.welcome-panel h1 {
+  margin: 8px 0 13px;
+
+  color: var(--kimia-text);
+
+  font-family: Bahman, Vazirmatn, sans-serif;
+  font-size: clamp(32px, 4.5vw, 48px);
+  font-weight: 900;
+  line-height: 1.5;
+
+  text-shadow: 0 5px 30px rgba(91, 137, 255, .18);
+}
+
+.welcome-copy {
+  max-width: 570px;
+
+  margin: 0 auto;
+
+  color: var(--kimia-muted);
+  font-size: 13px;
+  line-height: 2.3;
+}
+
+/* Suggestion cards */
+
+.suggestions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  max-width: 640px;
+  margin: 32px auto 0;
+
+  gap: 12px;
+}
+
+.suggestion {
+  position: relative;
+
+  min-height: 65px;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  padding: 14px 16px;
+
+  border: 1px solid var(--kimia-border);
+  border-radius: 16px;
+
+  background:
+    linear-gradient(135deg, rgba(22, 36, 65, .9), rgba(13, 23, 43, .9));
+
+  color: #dce7ff;
+
+  text-align: right;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.9;
+
+  cursor: pointer;
+
+  transition:
+    transform var(--kimia-transition),
+    background var(--kimia-transition),
+    border-color var(--kimia-transition),
+    box-shadow var(--kimia-transition);
+}
+
+.suggestion:hover {
+  transform: translateY(-4px);
+
+  border-color: rgba(98, 229, 245, .38);
+
+  background:
+    linear-gradient(135deg, rgba(39, 57, 101, .95), rgba(18, 38, 67, .95));
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+}
+
+/* ---------- Messages ---------- */
+
+.messages {
+  width: 100%;
+  max-width: 850px;
+
+  display: grid;
+  gap: 24px;
+
+  margin: 0 auto;
+}
+
+.message {
+  max-width: 92%;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  animation: kimia-message-in .3s ease both;
+}
+
+.message.user {
+  margin-right: auto;
+  flex-direction: row-reverse;
+}
+
+.message-avatar {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(100, 140, 255, .2);
+  border-radius: 13px;
+
+  background: rgba(79, 140, 255, .14);
+  color: var(--kimia-cyan);
+
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.message.user .message-avatar {
+  border-color: rgba(98, 229, 245, .17);
+  background: rgba(98, 229, 245, .1);
+  color: var(--kimia-text);
+}
+
+.message-bubble {
+  padding: 14px 17px;
+
+  border: 1px solid var(--kimia-border);
+  border-radius: 17px 5px 17px 17px;
+
+  background:
+    linear-gradient(135deg, rgba(19, 32, 57, .96), rgba(15, 26, 47, .96));
+
+  color: var(--kimia-text);
+
+  font-size: 13px;
+  line-height: 2.15;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  box-shadow: 0 7px 22px rgba(0, 0, 0, .1);
+}
+
+.message.user .message-bubble {
+  border-color: rgba(100, 140, 255, .2);
+  border-radius: 5px 17px 17px 17px;
+
+  background:
+    linear-gradient(135deg, rgba(70, 105, 205, .25), rgba(44, 80, 155, .17));
+}
+
+.message-meta {
+  margin: 6px 4px 0;
+
+  color: var(--kimia-muted);
+  font-size: 9px;
+}
+
+.typing-indicator {
+  width: fit-content;
+
+  margin: 0 47px;
+  padding: 12px 17px;
+
+  border: 1px solid var(--kimia-border);
+  border-radius: 13px;
+
+  background: var(--kimia-panel);
+
+  color: var(--kimia-cyan);
+  font-size: 11px;
+
+  animation: kimia-pulse 1.4s ease-in-out infinite;
+}
+
+/* ---------- Composer ---------- */
+
+.composer-wrap {
+  position: relative;
+  z-index: 2;
+
+  width: min(850px, calc(100% - 44px));
+
+  flex: 0 0 auto;
+
+  margin: 0 auto;
+  padding: 12px 0 20px;
+}
+
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 11px;
+
+  padding: 12px 13px;
+
+  border: 1px solid rgba(110, 150, 255, .2);
+  border-radius: 21px;
+
+  background:
+    linear-gradient(145deg, rgba(20, 32, 57, .98), rgba(12, 21, 40, .98));
+
+  box-shadow:
+    0 15px 45px rgba(0, 0, 0, .2),
+    inset 0 1px 0 rgba(255, 255, 255, .035);
+
+  transition:
+    border-color var(--kimia-transition),
+    box-shadow var(--kimia-transition);
+}
+
+.composer:focus-within {
+  border-color: rgba(98, 229, 245, .5);
+
+  box-shadow:
+    0 0 0 4px rgba(98, 229, 245, .055),
+    0 18px 50px rgba(0, 0, 0, .23);
+}
+
+.composer textarea {
+  min-width: 0;
+  flex: 1;
+
+  max-height: 160px;
+  min-height: 40px;
+
+  resize: none;
+
+  padding: 7px 6px;
+
+  border: 0;
+  outline: 0;
+
+  background: transparent;
+  color: var(--kimia-text);
+
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.composer textarea::placeholder {
+  color: var(--kimia-muted);
+}
+
+.send-btn {
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+
+  display: grid;
+  place-items: center;
+
+  border: 0;
+  border-radius: 14px;
+
+  background:
+    linear-gradient(135deg, #648cff, #5ce0ef);
+
+  color: #071326;
+  font-size: 21px;
+  font-weight: 900;
+
+  cursor: pointer;
+
+  box-shadow: 0 6px 18px rgba(83, 132, 255, .22);
+
+  transition:
+    transform var(--kimia-transition),
+    filter var(--kimia-transition),
+    box-shadow var(--kimia-transition);
+}
+
+.send-btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.04);
+  filter: brightness(1.08);
+  box-shadow: 0 9px 25px rgba(83, 132, 255, .35);
+}
+
+.send-btn:disabled {
+  opacity: .45;
+  cursor: wait;
+  box-shadow: none;
+}
+
+.composer-note {
+  padding-top: 10px;
+
+  color: var(--kimia-muted);
+  font-size: 9px;
+  text-align: center;
+}
+
+/* ---------- Error ---------- */
+
+.error-banner {
+  margin-bottom: 10px;
+  padding: 12px 15px;
+
+  border: 1px solid rgba(255, 110, 125, .24);
+  border-radius: 13px;
+
+  background: rgba(180, 45, 65, .11);
+  color: #ffabb7;
+
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+/* ---------- Mobile sidebar ---------- */
+
+.sidebar-scrim {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .kimia-sidebar {
+    position: fixed;
+    z-index: 21;
+
+    inset-block: 0;
+    inset-inline-start: 0;
+
+    width: min(320px, 88vw);
+    height: 100dvh;
+
+    transform: translateX(105%);
+    transition: transform .3s cubic-bezier(.2, .8, .2, 1);
+
+    box-shadow: 20px 0 60px rgba(0, 0, 0, .3);
+  }
+
+  .kimia-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .mobile-menu,
+  .mobile-close {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .sidebar-scrim.show {
+    display: block;
+
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+
+    background: rgba(2, 6, 18, .65);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .chat-topbar {
+    height: 65px;
+    flex-basis: 65px;
+
+    padding: 0 13px;
+    gap: 10px;
+  }
+
+  .topbar-title {
+    margin-inline-end: auto;
+  }
+
+  .topbar-title strong {
+    font-size: 12px;
+  }
+
+  .home-link {
+    display: none;
+  }
+
+  .chat-content {
+    padding: 25px 14px;
+  }
+
+  .welcome-panel {
+    margin: 6vh auto 35px;
+  }
+
+  .welcome-avatar {
+    width: 73px;
+    height: 73px;
+    border-radius: 24px;
+    font-size: 38px;
+  }
+
+  .welcome-panel h1 {
+    font-size: clamp(28px, 8vw, 38px);
+  }
+
+  .welcome-copy {
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .suggestions {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-top: 24px;
+  }
+
+  .suggestion {
+    min-height: 54px;
+    width: 100%;
+    font-size: 11px;
+  }
+
+  .message {
+    max-width: 100%;
+    gap: 8px;
+  }
+
+  .message-avatar {
+    width: 31px;
+    height: 31px;
+    flex-basis: 31px;
+    border-radius: 10px;
+  }
+
+  .message-bubble {
+    padding: 11px 13px;
+    font-size: 12px;
+  }
+
+  .typing-indicator {
+    margin: 0 39px;
+  }
+
+  .composer-wrap {
+    width: calc(100% - 22px);
+    padding: 9px 0 12px;
+  }
+
+  .composer {
+    padding: 9px;
+    border-radius: 17px;
+  }
+
+  .send-btn {
+    width: 39px;
+    height: 39px;
+    flex-basis: 39px;
+    border-radius: 12px;
+  }
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 380px) {
+  .chat-topbar {
+    padding: 0 9px;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+  }
+
+  .icon-btn {
+    width: 35px;
+    height: 35px;
+  }
+
+  .welcome-panel h1 {
+    font-size: 27px;
+  }
+
+  .message-bubble {
+    font-size: 11px;
+  }
+}
+
+/* ---------- Light mode ---------- */
+
+body.light-mode.kimia-page {
+  --kimia-bg: #f2f5fc;
+  --kimia-bg-soft: #ffffff;
+  --kimia-panel: #ffffff;
+  --kimia-panel-soft: #f3f6fc;
+  --kimia-card: #ffffff;
+
+  --kimia-text: #18243b;
+  --kimia-muted: #71809a;
+  --kimia-border: rgba(33, 55, 95, .11);
+
+  --bg: #f2f5fc;
+  --bg2: #ffffff;
+  --card: #ffffff;
+  --text: #18243b;
+  --muted: #71809a;
+  --border: rgba(33, 55, 95, .11);
+
+  background:
+    radial-gradient(ellipse at 75% 0%, rgba(100, 140, 255, .11), transparent 40%),
+    #f2f5fc;
+
+  color: var(--kimia-text);
+}
+
+body.light-mode .kimia-sidebar {
+  background: rgba(255, 255, 255, .97);
+  box-shadow: 8px 0 35px rgba(30, 55, 100, .055);
+}
+
+body.light-mode .chat-topbar {
+  background: rgba(255, 255, 255, .82);
+}
+
+body.light-mode .chat-main {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(100, 140, 255, .055), transparent 48%);
+}
+
+body.light-mode .new-chat-btn {
+  background: linear-gradient(110deg, #edf2ff, #eafaff);
+  color: #263d70;
+}
+
+body.light-mode .new-chat-btn:hover {
+  background: linear-gradient(110deg, #e3ebff, #ddf8ff);
+}
+
+body.light-mode .conversation-item:hover {
+  background: rgba(70, 105, 180, .055);
+}
+
+body.light-mode .conversation-item.active {
+  background: rgba(85, 125, 230, .1);
+  border-color: rgba(85, 125, 230, .17);
+}
+
+body.light-mode .conversation-open {
+  color: #243452;
+}
+
+body.light-mode .suggestion {
+  background: linear-gradient(135deg, #fff, #f3f7ff);
+  color: #263b63;
+  border-color: rgba(60, 90, 150, .13);
+  box-shadow: 0 5px 20px rgba(30, 55, 100, .035);
+}
+
+body.light-mode .suggestion:hover {
+  background: linear-gradient(135deg, #f0f4ff, #e9faff);
+  border-color: rgba(70, 135, 220, .3);
+}
+
+body.light-mode .message-bubble {
+  background: #fff;
+  color: #26344d;
+  border-color: rgba(33, 55, 95, .1);
+  box-shadow: 0 5px 20px rgba(30, 55, 100, .045);
+}
+
+body.light-mode .message.user .message-bubble {
+  background: linear-gradient(135deg, #e8efff, #eaf7ff);
+  border-color: rgba(80, 125, 220, .16);
+}
+
+body.light-mode .composer {
+  background: rgba(255, 255, 255, .96);
+  border-color: rgba(80, 120, 210, .2);
+  box-shadow: 0 12px 35px rgba(30, 55, 100, .09);
+}
+
+body.light-mode .composer:focus-within {
+  border-color: rgba(65, 140, 220, .5);
+  box-shadow:
+    0 0 0 4px rgba(65, 140, 220, .07),
+    0 15px 40px rgba(30, 55, 100, .1);
+}
+
+body.light-mode .composer textarea {
+  color: #18243b;
+}
+
+body.light-mode .welcome-avatar i {
+  border-color: #f2f5fc;
+}
+
+body.light-mode .typing-indicator {
+  background: #fff;
+  border-color: rgba(33, 55, 95, .1);
+}
+
+body.light-mode .icon-btn {
+  background: #fff;
+  color: #26344d;
+}
+
+body.light-mode .icon-btn:hover {
+  background: #edf3ff;
+}
+
+body.light-mode .item-action:hover {
+  background: rgba(50, 80, 140, .08);
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes kimia-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kimia-message-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kimia-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes kimia-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: .55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kimia-page *,
+  .kimia-page *::before,
+  .kimia-page *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* Fix: independent conversation sidebar scrolling */
+
+body.kimia-page {
+    height: 100dvh !important;
+    overflow: hidden !important;
+}
+
+.kimia-shell {
+    height: 100dvh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+.kimia-sidebar {
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.sidebar-head,
+.new-chat-btn,
+.history-heading,
+.sidebar-foot {
+    flex-shrink: 0 !important;
+}
+
+.conversation-list {
+    flex: 1 1 0 !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain !important;
+}
+
+.chat-main {
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+.chat-content {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+}
+
+.composer-wrap {
+    flex-shrink: 0 !important;
+}
+
+
