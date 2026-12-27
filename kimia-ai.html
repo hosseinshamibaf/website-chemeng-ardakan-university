@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>کیمیا | دستیار هوشمند انجمن مهندسی شیمی</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/kimia-ai.css">
+  <link rel="icon" href="photo/لوگو انجمن.webp" type="image/webp">
+</head>
+<body class="kimia-page">
+  <div class="kimia-shell">
+    <aside class="kimia-sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <a class="kimia-brand" href="index.html" aria-label="بازگشت به سایت انجمن">
+          <span class="kimia-mark">K</span>
+          <span><strong>KIMIA AI</strong><small>دستیار هوشمند انجمن</small></span>
+        </a>
+        <button class="icon-btn mobile-close" id="closeSidebar" aria-label="بستن فهرست">×</button>
+      </div>
+      <button class="new-chat-btn" id="newChat"><span>＋</span> گفتگوی جدید</button>
+      <div class="history-heading"><span>گفتگوهای اخیر</span><button id="refreshHistory" class="text-btn">تازه‌سازی</button></div>
+      <div class="conversation-list" id="conversationList"><div class="list-placeholder">در حال دریافت گفتگوها…</div></div>
+      <div class="sidebar-foot">
+        <a href="index.html">← بازگشت به وب‌سایت انجمن</a>
+        <span>نسخه آزمایشی KIMIA AI</span>
+      </div>
+    </aside>
+
+    <main class="chat-main">
+      <header class="chat-topbar">
+        <button class="icon-btn mobile-menu" id="openSidebar" aria-label="نمایش گفتگوها">☰</button>
+        <div class="topbar-title"><span class="status-dot"></span><div><strong>کیمیا</strong><small>دستیار هوشمند مهندسی شیمی</small></div></div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="themeToggle" aria-label="تغییر پوسته" title="تغییر پوسته">◐</button>
+          <a class="home-link" href="index.html">صفحه اصلی</a>
+        </div>
+      </header>
+
+      <section class="chat-content" id="chatContent">
+        <div class="welcome-panel" id="welcomePanel">
+          <div class="welcome-avatar"><span>K</span><i></i></div>
+          <p class="eyebrow">KIMIA · CHEMENG ARD</p>
+          <h1>سلام! من کیمیا هستم.</h1>
+          <p class="welcome-copy">دستیار هوشمند انجمن علمی مهندسی شیمی دانشگاه اردکان. می‌توانی درباره مهندسی شیمی، مفاهیم درسی، محاسبات و موضوعات علمی از من سؤال کنی.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="مهندسی شیمی چه تفاوتی با شیمی محض دارد؟">تفاوت مهندسی شیمی و شیمی محض چیست؟</button>
+            <button class="suggestion" data-prompt="عدد رینولدز چیست و چه کاربردی دارد؟">عدد رینولدز چیست؟</button>
+            <button class="suggestion" data-prompt="برای شروع یادگیری ترمودینامیک چه مباحثی مهم هستند؟">از کجا ترمودینامیک را شروع کنم؟</button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <div class="composer-wrap">
+        <div class="error-banner" id="errorBanner" role="alert" hidden></div>
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" maxlength="4000" placeholder="پیامت را برای کیمیا بنویس…" aria-label="متن پیام"></textarea>
+          <button class="send-btn" id="sendButton" type="submit" aria-label="ارسال پیام"><span>➤</span></button>
+        </form>
+        <div class="composer-note">پاسخ‌های هوش مصنوعی ممکن است نیازمند بررسی و راستی‌آزمایی باشند.</div>
+      </div>
+    </main>
+  </div>
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+  <script src="js/kimia-ai.js" defer></script>
+</body>
+</html>
